@@ -2930,7 +2930,8 @@
     ctx.fillStyle = muted;
     ctx.font = "500 13px 'DM Mono', Consolas, monospace";
     ctx.textAlign = "right";
-    ctx.fillText(window.location.host.toUpperCase(), 1026, 1290);
+    const localPreview = ["127.0.0.1", "localhost"].includes(window.location.hostname);
+    ctx.fillText(localPreview ? "ENCORE.FM / RANDOM RECEIVER" : window.location.host.toUpperCase(), 1026, 1290);
     ctx.fillStyle = red;
     ctx.beginPath();
     ctx.arc(1019, 1314, 5, 0, Math.PI * 2);
