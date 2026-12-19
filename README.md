@@ -30,7 +30,7 @@ npm run build:static
 
 - 生成 `dist/`，约 60–70 MB，包含烘焙后的 LIVE 快照与本地封面
 - 纯静态、无 Node 服务、无 API Key，可直接部署到 GitHub Pages、Cloudflare Pages 或 Vercel
-- 已提供 `.github/workflows/pages.yml`：推送到 GitHub 后，在仓库 Settings → Pages 选择 GitHub Actions，即可每天自动重建并部署
+- 如果选择公开仓库 + GitHub Pages：在仓库 Settings → Pages 选择 GitHub Actions，再手动运行一次 `pages.yml`；默认推荐私有仓库 + Cloudflare Pages 的免费自动方案
 - 静态版不再调用 `/api/live` 或 Topsters 代理；已有本地封面与 iTunes 客户端匹配继续工作，其余使用生成封面兜底
 - 定时快照属于“每天更新”，不是 30 分钟实时；需要实时版时仍运行本地完整版或部署 `server.mjs`
 
@@ -113,7 +113,7 @@ Topsters 的搜索 API 只允许其官网跨域调用，且 Last.fm / Deezer 直
 - `server.mjs`：零依赖静态服务器、LIVE 聚合与封面代理
 - `scripts/build-static.mjs`：零 Key 静态快照构建器
 - `dist/`：可直接部署的静态页面与本地封面
-- `.github/workflows/pages.yml`：GitHub Pages 自动构建与部署
+- `.github/workflows/pages.yml`：可选 GitHub Pages 手动构建与部署（建议公开仓库时使用）
 - `.github/workflows/cloudflare-rebuild.yml`：Cloudflare Pages 每日 Deploy Hook 触发器
 - `DATA-NOTICE.md`：数据来源与非盈利使用声明
 

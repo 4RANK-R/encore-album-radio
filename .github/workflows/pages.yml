@@ -1,11 +1,6 @@
 name: Build and deploy ENCORE snapshot
 
 on:
-  push:
-    branches: [main]
-  schedule:
-    # Rebuild the snapshot every day at 03:23 UTC.
-    - cron: "23 3 * * *"
   workflow_dispatch:
 
 permissions:
