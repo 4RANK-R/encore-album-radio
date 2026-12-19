@@ -797,9 +797,50 @@
     return results.sort((a, b) => b.score - a.score || b.count - a.count || a.name.localeCompare(b.name, "en")).slice(0, 28);
   }
 
+  function searchArtistCandidates(query) {
+    const rawQuery = normalizeSearch(query);
+    const artistMap = new Map();
+    for (const album of ALBUMS) {
+      const key = normalizeArtist(album.a);
+      if (!key) continue;
+      if (!artistMap.has(key)) {
+        artistMap.set(key, { name: album.a, count: 0, signal: false, live: false });
+      }
+      const entry = artistMap.get(key);
+      entry.count += 1;
+      entry.signal = entry.signal || Boolean(album.signal);
+      entry.live = entry.live || Boolean(album.live);
+    }
+
+    const results = [];
+    for (const [key, entry] of artistMap.entries()) {
+      let score = 0;
+      if (!rawQuery) {
+        score = (entry.signal ? 120 : 0) + (entry.live ? 20 : 0) + entry.count;
+      } else {
+        if (!key.includes(rawQuery)) continue;
+        score = 40 + entry.count / 100;
+        if (key === rawQuery) score = 100;
+        else if (key.startsWith(rawQuery)) score = 72;
+        else if (key.split(" ").some((word) => word.startsWith(rawQuery))) score = 56;
+        if (entry.signal) score += 3;
+      }
+      const scopeLabel = entry.signal ? "SIGNAL+" : entry.live ? "LIVE" : "AOTY";
+      results.push({
+        type: "artist",
+        id: entry.name,
+        name: entry.name,
+        meta: `歌手 · ${entry.count} 张 · ${scopeLabel}`,
+        count: entry.count,
+        score,
+      });
+    }
+    return results.sort((a, b) => b.score - a.score || b.count - a.count || a.name.localeCompare(b.name, "en")).slice(0, 28);
+  }
+
   function openGenreSearch(query) {
     dom.genreSearchClear.hidden = !String(query || "").trim();
-    genreSearchMatches = searchGenreCandidates(query);
+    genreSearchMatches = searchArtistCandidates(query);
     genreSearchActiveIndex = -1;
     dom.genreSearchResults.replaceChildren();
     if (!genreSearchMatches.length) {
@@ -896,7 +937,7 @@
     syncGenreSearchUi();
     closeGenreSearch();
     if (result.type === "artist") {
-      showToast(`已锁定艺人：${result.name} · ${numberFormat.format(eligiblePool.length)} 张`);
+      showToast(`已锁定歌手：${result.name} · ${numberFormat.format(eligiblePool.length)} 张`);
     } else {
       const label = result.type === "group" ? result.name : `「${result.name}」`;
       showToast(`声音类型已选：${label} · ${numberFormat.format(eligiblePool.length)} 张`);
@@ -917,16 +958,16 @@
     dom.genreSelected.hidden = !filters.subgenre;
     dom.artistSelected.hidden = !filters.artist;
     if (filters.artist) {
-      dom.artistSelectedLabel.textContent = `已选艺人：${filters.artist}`;
-      dom.genreSearchHint.textContent = "已锁定艺人；可以继续搜音乐类型缩小范围。";
+      dom.artistSelectedLabel.textContent = `已选歌手：${filters.artist}`;
+      dom.genreSearchHint.textContent = "已锁定歌手；点上面的 × 可以清除。";
     } else if (filters.subgenre) {
       dom.genreSelectedLabel.textContent = `已选：${filters.subgenre}`;
       dom.genreSearchHint.textContent = "已锁定细分风格；点上面的 × 可以清除。";
     } else if (filters.group !== "all") {
       const label = GROUP_BY_ID.get(filters.group)?.label || filters.group;
-      dom.genreSearchHint.textContent = `当前在「${label}」中；搜索框可以继续缩小范围。`;
+      dom.genreSearchHint.textContent = `当前在「${label}」中；可在上方搜索歌手锁定艺人。`;
     } else {
-      dom.genreSearchHint.textContent = "支持英文风格、中文大类和艺人名，例如：自赏、digicore、Jane Remover";
+      dom.genreSearchHint.textContent = "输入歌手名查找；选中后会列出该歌手的全部专辑。";
     }
     if (filters.subgenre) dom.genreSelectedLabel.textContent = `已选：${filters.subgenre}`;
   }
