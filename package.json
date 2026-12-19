@@ -1,0 +1,12 @@
+{
+  "name": "encore-album-roulette",
+  "version": "1.2.0",
+  "private": true,
+  "type": "module",
+  "description": "AOTY + SIGNAL+ + LIVE current-year random album radio for filling listening gaps.",
+  "scripts": {
+    "start": "node server.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check scripts/build-static.mjs"
+  }
+}

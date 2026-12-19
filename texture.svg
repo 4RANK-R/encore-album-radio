@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000">
+  <defs>
+    <pattern id="paper-grid" width="4" height="4" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r=".42" fill="#171714" opacity=".15"/>
+    </pattern>
+    <pattern id="wide-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+      <path d="M0 0h22M0 0v22" fill="none" stroke="#171714" stroke-width=".5" opacity=".24"/>
+    </pattern>
+    <linearGradient id="band-fade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="white" stop-opacity="0"/>
+      <stop offset=".28" stop-color="white" stop-opacity=".72"/>
+      <stop offset=".7" stop-color="white" stop-opacity=".58"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <mask id="wire-band">
+      <rect x="290" y="300" width="960" height="470" fill="url(#band-fade)"/>
+    </mask>
+  </defs>
+  <rect width="1600" height="1000" fill="#f6f3ee"/>
+  <rect width="1600" height="1000" fill="url(#paper-grid)" opacity=".62"/>
+  <rect width="1600" height="1000" fill="url(#wide-grid)" opacity=".28"/>
+  <g opacity=".38" mask="url(#wire-band)">
+    <g fill="#171714">
+      <rect x="113" y="301" width="3" height="298"/>
+      <rect x="89" y="312" width="51" height="3"/>
+      <rect x="105" y="339" width="4" height="14"/>
+      <rect x="120" y="339" width="4" height="14"/>
+      <rect x="292" y="273" width="3" height="360"/>
+      <rect x="267" y="281" width="55" height="3"/>
+      <rect x="327" y="291" width="3" height="330"/>
+      <rect x="305" y="300" width="48" height="3"/>
+      <rect x="699" y="208" width="4" height="555"/>
+      <rect x="646" y="221" width="109" height="4"/>
+      <rect x="671" y="240" width="5" height="18"/>
+      <rect x="724" y="240" width="5" height="18"/>
+      <rect x="1035" y="158" width="4" height="680"/>
+      <rect x="1011" y="169" width="58" height="4"/>
+      <rect x="1091" y="184" width="3" height="610"/>
+      <rect x="1078" y="196" width="43" height="3"/>
+      <rect x="1468" y="6" width="5" height="980"/>
+      <rect x="1452" y="24" width="38" height="5"/>
+      <rect x="1516" y="438" width="3" height="270"/>
+      <rect x="1498" y="451" width="43" height="3"/>
+    </g>
+    <g fill="none" stroke="#171714" stroke-width="1.25" stroke-linecap="round">
+      <path d="M24 399C120 360 187 385 292 377S481 302 704 300s318-78 531-108 221-18 337-47"/>
+      <path d="M25 405c99 31 190 50 268 82 91 37 207 19 308-3 131-28 244-81 386-82 126-1 232 23 351 33 104 9 177-31 262-20"/>
+      <path d="M111 323c170 6 329 85 529 53 127-21 234-86 399-93 113-5 196 19 330 16 83-2 137-25 203-32"/>
+      <path d="M326 330c154-8 290 72 432 81 148 9 247-105 386-115 102-7 198 47 325 34 92-10 127-56 222-47"/>
+      <path d="M704 266c100 48 204 48 331 36 136-13 227-92 380-94 84-1 128 22 189 13"/>
+      <path d="M1093 213c62 13 105 41 167 40 75-1 130-24 199-18"/>
+    </g>
+  </g>
+  <g fill="none" stroke="#171714" stroke-width=".55" opacity=".13">
+    <path d="M-40 730C212 690 411 744 640 721s402-91 661-56 334 37 377 25"/>
+    <path d="M-20 752c232-26 412 22 652-4s426-69 654-43 327 28 382 17"/>
+    <path d="M0 783c263-23 407 28 653 1s427-59 654-42 295 31 360 23"/>
+  </g>
+</svg>

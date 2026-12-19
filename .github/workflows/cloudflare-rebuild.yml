@@ -1,0 +1,21 @@
+name: Trigger daily Cloudflare Pages rebuild
+
+on:
+  schedule:
+    # Cloudflare Pages runs `npm run build:static` when this hook fires.
+    - cron: "23 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  trigger:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          DEPLOY_HOOK: ${{ secrets.CLOUDFLARE_DEPLOY_HOOK }}
+        run: |
+          if [ -z "$DEPLOY_HOOK" ]; then
+            echo "Add CLOUDFLARE_DEPLOY_HOOK in repository Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+          curl --fail --silent --show-error --request POST "$DEPLOY_HOOK"

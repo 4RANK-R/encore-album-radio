@@ -1,0 +1,538 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ENCORE 补碟计划：从 Album of the Year 高分片库里按年代、年份与曲风随机抽一张专辑，抽到哪张听哪张。"
+    />
+    <meta name="theme-color" content="#f0eee5" />
+    <title>ENCORE · 补碟电台</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=DM+Mono:wght@300;400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script defer src="./data.js"></script>
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#roulette">跳到抽专辑</a>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="site-header" id="top">
+      <a class="brand" href="#top" aria-label="ENCORE 补碟电台首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 48 48" role="img">
+            <circle cx="24" cy="24" r="22" fill="currentColor" />
+            <circle cx="24" cy="24" r="15" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".22" />
+            <circle cx="24" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".22" />
+            <circle cx="24" cy="24" r="6.2" fill="var(--paper)" />
+            <circle cx="24" cy="24" r="2.2" fill="#dc2626" />
+          </svg>
+        </span>
+        <span class="brand-copy">
+          <strong>ENCORE<span>fm</span></strong>
+          <small>补碟电台 / 108.0</small>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="主导航">
+        <a class="is-active" href="#roulette">随机播放</a>
+        <a href="#library-map">片库切片</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="source-pill"><i aria-hidden="true"></i><span id="sourcePillText">RECEIVER ON · AOTY 1955—2026</span></span>
+        <button class="library-trigger" id="openLibraryBtn" type="button" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M5 4.75h10.25A2.75 2.75 0 0 1 18 7.5v11.75H7.5A2.5 2.5 0 0 1 5 16.75V4.75Z" />
+            <path d="M5 16.75A2.5 2.5 0 0 1 7.5 14.25H18M9 8.25h5" />
+          </svg>
+          <span>收藏夹</span>
+          <b id="wishCount">0</b>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section class="roulette-section" id="roulette" aria-labelledby="pageTitle">
+        <div class="intro">
+          <div class="intro-title">
+            <div class="eyebrow">
+              <span>TRANSMISSION 01</span>
+              <span>ALBUM ROULETTE</span>
+              <span>1955—2024</span>
+            </div>
+            <h1 id="pageTitle">今天听哪张？<br /><em>让唱片决定。</em></h1>
+          </div>
+          <div class="intro-copy">
+            <p>
+              从 AOTY 年度榜与 SIGNAL+ 地下片库接收一张随机唱片。调好年代、年份与曲风，然后把播放键交给信号。
+            </p>
+            <div class="intro-facts" aria-label="片库摘要">
+              <span><b id="factAlbums">6,702</b> 张唱片</span>
+              <span><b id="factYears">72</b> 年跨度</span>
+              <span><b id="factGenres">581</b> 个风格标签</span>
+            </div>
+          </div>
+          <div class="intro-widgets" aria-hidden="true">
+            <span class="widget-tag tag-online"><i></i> detecting transmission.. <b>000%</b></span>
+            <span class="widget-tag tag-mp3">FM 88.1 — 108.0 · ARCHIVE 6,702</span>
+            <span class="widget-tag tag-sticker">accept incoming signal? [01]</span>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="stage-column">
+            <article class="stage-card" id="stageCard" aria-label="随机抽取舞台">
+              <div class="stage-grid" aria-hidden="true"></div>
+              <div class="stage-topline">
+                <span class="live-label"><i></i> RECEIVER ON · SHUFFLE</span>
+                <span id="drawCounter">NO. 000</span>
+              </div>
+
+              <div class="deck" id="deck">
+                <div class="deck-type" aria-hidden="true">STAY<br />TUNED.</div>
+                <span class="floating-glyph glyph-one" aria-hidden="true">+</span>
+                <span class="floating-glyph glyph-two" aria-hidden="true">· · ·</span>
+                <span class="deck-chip chip-a" id="deckArchiveChip" aria-hidden="true">ARCHIVE / 7,141</span>
+                <span class="deck-chip chip-b" aria-hidden="true">SIGNAL OK</span>
+
+                <div class="vinyl" id="vinyl" aria-hidden="true">
+                  <div class="vinyl-grooves"></div>
+                  <div class="vinyl-shine"></div>
+                  <div class="vinyl-label">
+                    <span>ENCORE</span>
+                    <i></i>
+                  <small>FM 108.0 · 001</small>
+                  </div>
+                </div>
+
+                <div class="sleeve-wrap" id="sleeveWrap">
+                  <div class="sleeve-shadow" aria-hidden="true"></div>
+                  <div class="sleeve" id="coverCard" role="img" aria-label="等待抽取的专辑封面">
+                    <div class="cover-art" id="coverArt"></div>
+                    <div class="cover-gloss" aria-hidden="true"></div>
+                    <span class="cover-sticker" id="mustSticker" hidden>MUST<br />HEAR</span>
+                    <span class="cover-question" id="coverQuestion" aria-hidden="true">?</span>
+                    <span class="cover-loading" id="coverLoading" hidden aria-hidden="true">
+                      <i></i><i></i><i></i>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="deck-footnote" aria-hidden="true">
+                  <span>RANDOM IS A FEATURE</span>
+                  <span>NO SIGNAL / NO SKIP</span>
+                </div>
+              </div>
+
+              <div class="result-panel" aria-live="polite" aria-atomic="true">
+                <div class="result-empty" id="resultEmpty">
+                  <div>
+                    <span class="result-index">READY TO RECEIVE</span>
+                    <h2>耳机戴好，<br />等下一张唱片降落。</h2>
+                  </div>
+                  <p>像深夜调到一个没听过的频率。范围越具体，信号越奇怪。</p>
+                </div>
+
+                <div class="result-content" id="resultContent" hidden>
+                  <div class="result-head">
+                    <div class="result-title-block">
+                      <div class="result-kicker" id="resultKicker">YOUR PICK</div>
+                      <div class="result-artist" id="resultArtist"></div>
+                      <h2 id="resultTitle"></h2>
+                    </div>
+                    <div class="score-stamp" aria-label="AOTY 用户均分">
+                      <span id="resultScore">--</span>
+                      <small id="resultScoreLabel">AOTY<br />用户均分</small>
+                    </div>
+                  </div>
+
+                  <div class="result-meta" id="resultMeta"></div>
+                  <div class="result-genres" id="resultGenres"></div>
+
+                  <div class="result-actions">
+                    <a class="btn btn-ink" id="aotyLink" href="#" target="_blank" rel="noopener noreferrer">
+                      <span>去 AOTY 看详情</span>
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M7 17 17 7M8 7h9v9" />
+                      </svg>
+                    </a>
+                    <button class="btn btn-outline" id="previewBtn" type="button">
+                      <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m9 7 8 5-8 5V7Z" />
+                      </svg>
+                      <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M8.5 7v10M15.5 7v10" />
+                      </svg>
+                      <span id="previewLabel">试听 30 秒</span>
+                    </button>
+                    <a class="apple-link" id="appleLink" href="#" target="_blank" rel="noopener noreferrer" hidden>
+                      Apple Music <span>↗</span>
+                    </a>
+                  </div>
+
+                  <div class="preview-player" id="previewPlayer" hidden>
+                    <div class="preview-track">
+                      <span id="previewCaption">正在寻找 30 秒试听…</span>
+                      <span id="previewTime">0:00 / 0:30</span>
+                    </div>
+                    <div class="preview-progress" aria-hidden="true">
+                      <i id="previewProgress"></i>
+                    </div>
+                  </div>
+
+                  <div class="result-tools">
+                    <button class="tool-button" id="wishToggle" type="button" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 5v14M5 12h14" />
+                      </svg>
+                      <span>加入待补</span>
+                    </button>
+                    <button class="tool-button" id="listenToggle" type="button" aria-pressed="false">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m5 12.5 4.2 4.2L19 7" />
+                      </svg>
+                      <span>标记已听</span>
+                    </button>
+                    <span class="rating-count" id="ratingCount"></span>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+            <div class="draw-dock">
+              <button class="draw-button" id="drawBtn" type="button">
+                <span class="draw-button-copy">
+                  <small id="drawKicker">TRANSMIT / SHUFFLE</small>
+                  <strong id="drawLabel">抽一张，就听它</strong>
+                </span>
+                <span class="draw-button-side">
+                  <kbd>SPACE</kbd>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 12h13M13 6l6 6-6 6" />
+                  </svg>
+                </span>
+              </button>
+              <button class="redraw-button" id="redrawBtn" type="button" hidden>
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19 8V4m0 0h-4m4 0-3.1 3.1A7 7 0 1 0 19 13" />
+                </svg>
+                跳过，换个频率
+              </button>
+              <p class="draw-hint" id="drawHint">每次只抽一张。先调好频道，再把播放键交出去。</p>
+            </div>
+          </div>
+
+          <aside class="filter-card" aria-labelledby="filterTitle">
+            <div class="filter-head">
+              <div>
+                <span class="mini-label">TUNE THE SIGNAL</span>
+                <h2 id="filterTitle">调一下今天的频率</h2>
+              </div>
+              <button class="text-button" id="resetFiltersBtn" type="button">全部重置</button>
+            </div>
+
+            <div class="scope-panel">
+              <div class="scope-copy">
+                <span class="mini-label">ONE BIG POOL</span>
+                <strong>所有唱片，同一个池子</strong>
+                <small id="scopeHint">正在合并实时新作、地下片库与历史年度榜…</small>
+              </div>
+              <div class="combined-sources" aria-label="合并片库来源">
+                <span><b id="unifiedLiveCount">0</b> LIVE 当年</span>
+                <span><b id="unifiedSignalCount">0</b> SIGNAL+</span>
+                <span><b id="unifiedAotyCount">0</b> AOTY 年度榜</span>
+              </div>
+              <p class="scope-note" id="scopeNote">来源只作标记，不再限制抽取；年份、曲风与艺人搜索直接作用于全部唱片。</p>
+            </div>
+
+            <div class="filter-block">
+              <div class="filter-label">
+                <span>01</span>
+                <strong>年份回放</strong>
+                <small>ERA</small>
+              </div>
+              <div class="decade-chips" id="decadeChips" role="group" aria-label="选择年代"></div>
+
+              <div class="year-range-head">
+                <span>精确到年份</span>
+                <output id="yearRangeOutput">1955 — 2026</output>
+              </div>
+              <div class="year-sliders" aria-label="自定义年份范围">
+                <div class="range-track" aria-hidden="true">
+                  <i id="rangeFill"></i>
+                </div>
+                <label class="sr-only" for="yearMinInput">起始年份</label>
+                <input id="yearMinInput" type="range" min="1955" max="2026" step="1" value="1955" />
+                <label class="sr-only" for="yearMaxInput">结束年份</label>
+                <input id="yearMaxInput" type="range" min="1955" max="2026" step="1" value="2026" />
+              </div>
+              <div class="range-scale" aria-hidden="true">
+                <span>1955</span><span>1975</span><span>1995</span><span>2026</span>
+              </div>
+            </div>
+
+            <div class="filter-block">
+              <div class="filter-label">
+                <span>02</span>
+                <strong>声音类型</strong>
+                <small>GENRE</small>
+              </div>
+              <div class="genre-chips" id="genreChips" role="group" aria-label="选择曲风大类"></div>
+
+              <div class="genre-search-wrap">
+                <label class="genre-search-label" for="genreSearchInput">再窄一点 · 搜索音乐类型或艺人</label>
+                <div class="genre-search-box">
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <circle cx="10.5" cy="10.5" r="6.5" />
+                    <path d="m15.5 15.5 4.2 4.2" />
+                  </svg>
+                  <input
+                    id="genreSearchInput"
+                    type="text"
+                    placeholder="搜 shoegaze、digicore、Jane Remover…"
+                    autocomplete="off"
+                    spellcheck="false"
+                    role="combobox"
+                    aria-autocomplete="list"
+                    aria-expanded="false"
+                    aria-controls="genreSearchResults"
+                  />
+                  <button id="genreSearchClear" type="button" aria-label="清除搜索" hidden>×</button>
+                </div>
+                <div class="genre-search-results" id="genreSearchResults" role="listbox" hidden></div>
+                <div class="genre-selected" id="genreSelected" hidden>
+                  <span id="genreSelectedLabel"></span>
+                  <button id="genreSelectedClear" type="button" aria-label="清除已选音乐类型">×</button>
+                </div>
+                <div class="genre-selected artist-selected" id="artistSelected" hidden>
+                  <span id="artistSelectedLabel"></span>
+                  <button id="artistSelectedClear" type="button" aria-label="清除已选艺人">×</button>
+                </div>
+                <p class="genre-search-hint" id="genreSearchHint">支持英文细分风格和中文大类，例如：自赏、后摇、氛围、hip hop</p>
+              </div>
+            </div>
+
+            <div class="filter-block filter-block-last">
+              <div class="filter-label">
+                <span>03</span>
+                <strong>你的口味</strong>
+                <small>TASTE</small>
+              </div>
+
+              <div class="score-filter">
+                <label for="scoreSelect">AOTY 口碑下限</label>
+                <select id="scoreSelect">
+                  <option value="0">不限分数</option>
+                  <option value="80">80 分以上</option>
+                  <option value="85">85 分以上</option>
+                  <option value="90">90 分以上</option>
+                </select>
+              </div>
+
+              <div class="toggle-list">
+                <label class="toggle-row">
+                  <span>
+                    <strong>只看 Must Hear</strong>
+                    <small>AOTY 编辑或用户必听标记</small>
+                  </span>
+                  <input id="mustHearToggle" type="checkbox" />
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="toggle-row">
+                  <span>
+                    <strong>跳过已听</strong>
+                    <small>不再抽到“已听”里的唱片</small>
+                  </span>
+                  <input id="skipListenedToggle" type="checkbox" checked />
+                  <i aria-hidden="true"></i>
+                </label>
+                <label class="toggle-row">
+                  <span>
+                    <strong>本轮不重复</strong>
+                    <small>抽过的先移出，重置本轮可恢复</small>
+                  </span>
+                  <input id="noRepeatToggle" type="checkbox" checked />
+                  <i aria-hidden="true"></i>
+                </label>
+              </div>
+            </div>
+
+            <div class="pool-summary">
+              <div class="pool-number">
+                <span>范围内</span>
+                <strong id="poolCount">6,702</strong>
+                <small>张</small>
+              </div>
+              <div class="pool-copy">
+                <div class="pool-bar" aria-hidden="true"><i id="poolBar"></i></div>
+                <p id="poolCopy">占整个片库 100%</p>
+              </div>
+              <button class="pool-reset" id="resetRoundBtn" type="button" hidden>重置本轮</button>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <section class="library-map" id="library-map" aria-labelledby="mapTitle">
+        <div class="map-heading">
+          <div>
+            <div class="eyebrow">
+              <span>02</span>
+              <span>FROM THE ARCHIVE</span>
+            </div>
+            <h2 id="mapTitle">七十余年，<br /><em>一个巨大的歌单。</em></h2>
+          </div>
+          <p>
+            每一张都进过 AOTY 年度用户榜前 100。点一根年代柱，或者挑一种声音，带着条件跳回播放器。
+          </p>
+        </div>
+
+        <div class="map-stats" aria-label="片库统计">
+          <div class="stat-card stat-lime">
+            <span>ALBUMS</span>
+            <strong id="mapStatAlbums">6,702</strong>
+            <small>张专辑</small>
+          </div>
+          <div class="stat-card stat-blue">
+            <span>MUST HEAR</span>
+            <strong id="mapStatMustHear">1,374</strong>
+            <small>张必听</small>
+          </div>
+          <div class="stat-card stat-orange">
+            <span>TIME SPAN</span>
+            <strong id="mapStatYears">72</strong>
+            <small id="mapYearRange">年 · 1955—2026</small>
+          </div>
+          <div class="stat-card stat-white">
+            <span>STYLE TAGS</span>
+            <strong id="mapStatGenres">581</strong>
+            <small>种细分风格</small>
+          </div>
+        </div>
+
+        <div class="map-grid">
+          <article class="decade-chart-card">
+            <div class="card-title">
+              <div>
+                <span class="mini-label">TIME MACHINE</span>
+                <h3>年代频率</h3>
+              </div>
+              <span class="card-note">点击柱子筛选</span>
+            </div>
+            <div class="decade-chart" id="decadeChart" aria-label="各年代专辑数量"></div>
+          </article>
+
+          <article class="genre-map-card">
+            <div class="card-title">
+              <div>
+                <span class="mini-label">SOUND MAP</span>
+                <h3>声音目录</h3>
+              </div>
+              <span class="card-note">一张专辑可属于多个大类</span>
+            </div>
+            <div class="genre-map-grid" id="genreMapGrid"></div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-brand">
+        <span class="brand-mark brand-mark-small" aria-hidden="true">
+          <svg viewBox="0 0 48 48">
+            <circle cx="24" cy="24" r="22" fill="currentColor" />
+            <circle cx="24" cy="24" r="6.2" fill="var(--paper)" />
+            <circle cx="24" cy="24" r="2.2" fill="#dc2626" />
+          </svg>
+        </span>
+        <div>
+          <strong>ENCORE · 补碟电台</strong>
+          <p>随机是功能，不是缺陷。</p>
+        </div>
+      </div>
+      <div class="footer-meta">
+        <p>
+          专辑资料、用户评分与 Must Hear 标记来自
+          <a href="https://www.albumoftheyear.org/" target="_blank" rel="noopener noreferrer">Album of the Year</a>
+          公开页面快照（2024 年）。封面、试听与 Apple Music 链接由 iTunes Search API
+          动态匹配；封面备用来源参考 Topsters / Last.fm。SIGNAL+ 为独立整理的 2026
+          地下与周边场景补充片库。本站是非官方独立工具，与 AOTY、Apple、Topsters 或 Last.fm
+          无隶属关系。
+        </p>
+        <p>所有片单和抽取记录只保存在当前浏览器，不上传服务器。</p>
+      </div>
+    </footer>
+
+    <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+    <aside
+      class="library-drawer"
+      id="libraryDrawer"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="drawerTitle"
+      aria-hidden="true"
+    >
+      <div class="drawer-head">
+        <div>
+          <span class="mini-label">YOUR ROTATION</span>
+          <h2 id="drawerTitle">我的收藏夹</h2>
+        </div>
+        <button class="icon-button" id="closeLibraryBtn" type="button" aria-label="关闭我的片单">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+
+      <div class="drawer-tabs" role="tablist" aria-label="片单分类">
+        <button class="drawer-tab is-active" id="wishTab" type="button" role="tab" aria-selected="true" data-tab="wishlist">
+          待补 <span id="wishTabCount">0</span>
+        </button>
+        <button class="drawer-tab" id="listenedTab" type="button" role="tab" aria-selected="false" data-tab="listened">
+          已听 <span id="listenedTabCount">0</span>
+        </button>
+        <button class="drawer-tab" id="historyTab" type="button" role="tab" aria-selected="false" data-tab="history">
+          抽过 <span id="historyTabCount">0</span>
+        </button>
+      </div>
+
+      <div class="drawer-body" id="drawerBody">
+        <div class="drawer-list" id="drawerList"></div>
+      </div>
+
+      <div class="drawer-foot">
+        <p id="drawerFootnote">LOCAL ONLY · 记录只留在这台设备上。</p>
+        <div class="drawer-foot-actions">
+          <button class="backup-button" id="exportBackupBtn" type="button">导出记录</button>
+          <button class="backup-button" id="importBackupBtn" type="button">导入记录</button>
+          <button class="text-button" id="clearActiveTabBtn" type="button">清空当前分类</button>
+        </div>
+        <input id="importBackupInput" type="file" accept="application/json,.json" hidden />
+      </div>
+    </aside>
+
+    <div class="mobile-dock" aria-label="移动端抽取栏">
+      <div>
+        <span>当前范围</span>
+        <strong><b id="mobilePoolCount">6,702</b> 张</strong>
+      </div>
+      <button id="mobileDrawBtn" type="button">
+        <span id="mobileDrawLabel">抽一张</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
+      </button>
+    </div>
+
+    <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+    <audio id="previewAudio" preload="none"></audio>
+
+    <template id="decadeChipTemplate">
+      <button class="filter-chip decade-chip" type="button"></button>
+    </template>
+  </body>
+</html>
