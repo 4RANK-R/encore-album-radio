@@ -8,6 +8,7 @@
     "start": "node server.mjs",
     "build:static": "node scripts/build-static.mjs",
     "cover:set": "node scripts/set-cover-override.mjs",
-    "check": "node --check app.js && node --check server.mjs && node --check scripts/build-static.mjs && node --check scripts/set-cover-override.mjs && node --check cover-overrides.js"
+    "album:find": "node scripts/find-album.mjs",
+    "check": "node --check app.js && node --check server.mjs && node --check scripts/build-static.mjs && node --check scripts/set-cover-override.mjs && node --check scripts/find-album.mjs && node --check cover-overrides.js"
   }
 }

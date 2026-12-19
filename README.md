@@ -101,6 +101,7 @@ Topsters 的搜索 API 只允许其官网跨域调用，且 Last.fm / Deezer 直
 封面是开发侧数据，不需要访客自己修改。确认专辑 ID 后执行：
 
 ```bash
+npm run album:find -- "艺人名或专辑名"
 node scripts/set-cover-override.mjs <专辑ID> "正确封面图片路径"
 ```
 
