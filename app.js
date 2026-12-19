@@ -2737,7 +2737,7 @@
       shareScoreText(album),
       genres ? `声音：${genres}` : "",
       "抽到就听。随机是功能，不是缺陷。",
-      "https://encore-album-radio.shaozheyu2008.workers.dev/",
+      `${window.location.origin}/`,
     ].filter(Boolean).join("\n");
   }
 
@@ -2920,7 +2920,7 @@
     ctx.fillStyle = muted;
     ctx.font = "500 13px 'DM Mono', Consolas, monospace";
     ctx.textAlign = "right";
-    ctx.fillText("ENCORE-ALBUM-RADIO.SHAOZHEYU2008.WORKERS.DEV", 1026, 1290);
+    ctx.fillText(window.location.host.toUpperCase(), 1026, 1290);
     ctx.fillStyle = red;
     ctx.beginPath();
     ctx.arc(1019, 1314, 5, 0, Math.PI * 2);
