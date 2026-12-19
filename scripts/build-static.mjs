@@ -167,7 +167,7 @@ async function main() {
 
     await rm(dist, { recursive: true, force: true });
     await mkdir(coverDir, { recursive: true });
-    for (const file of ["index.html", "styles.css", "app.js", "texture.svg", "favicon.svg", "data.js", "DATA-NOTICE.md"]) {
+    for (const file of ["index.html", "styles.css", "app.js", "texture.svg", "favicon.svg", "data.js", "cover-overrides.js", "DATA-NOTICE.md"]) {
       await cp(path.join(root, file), path.join(dist, file));
     }
     await cp(path.join(root, "covers"), coverDir, { recursive: true });

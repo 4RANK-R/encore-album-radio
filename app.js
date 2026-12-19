@@ -2,6 +2,16 @@
   "use strict";
 
   const ALBUMS = Array.isArray(window.AOTY_ALBUMS) ? window.AOTY_ALBUMS : [];
+  const COVER_OVERRIDES =
+    window.ENCORE_COVER_OVERRIDES && typeof window.ENCORE_COVER_OVERRIDES === "object"
+      ? window.ENCORE_COVER_OVERRIDES
+      : {};
+  function applyDeveloperCoverOverride(album) {
+    const override = COVER_OVERRIDES[album?.i];
+    if (typeof override === "string" && override.startsWith("./covers/")) album.c = override;
+    return album;
+  }
+  ALBUMS.forEach(applyDeveloperCoverOverride);
   const STATIC_MODE = Boolean(window.ENCORE_STATIC);
   const ALBUM_BY_ID = new Map(ALBUMS.map((album) => [album.i, album]));
   const YEAR_MIN = 1955;
@@ -1419,7 +1429,7 @@
       if (item.ap) album.ap = item.ap;
       if (item.cid) album.cid = Number(item.cid);
       if (item.n) album.n = Number(item.n);
-      ALBUMS.push(album);
+      ALBUMS.push(applyDeveloperCoverOverride(album));
       ALBUM_BY_ID.set(id, album);
       byKey.set(key, album);
       added += 1;

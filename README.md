@@ -96,6 +96,29 @@ Cloudflare 免费套餐负责托管，GitHub 私有仓库负责保存源码和�
 
 Topsters 的搜索 API 只允许其官网跨域调用，且 Last.fm / Deezer 直连在部分网络会超时，因此本项目通过 `server.mjs` 的 `/api/topsters-cover` 与 `/api/image-proxy` 在服务端取图、代理并缓存。
 
+### 开发者修正错误封面
+
+封面是开发侧数据，不需要访客自己修改。确认专辑 ID 后执行：
+
+```bash
+node scripts/set-cover-override.mjs <专辑ID> "正确封面图片路径"
+```
+
+脚本会：
+
+1. 把图片复制到 `covers/manual/<专辑ID>.<扩展名>`
+2. 更新 `cover-overrides.js`
+3. 页面加载时自动用该图片覆盖原封面
+4. 待补/已听列表、补听笔记、分享图和静态构建都会使用修正后的封面
+
+取消修正：
+
+```bash
+node scripts/set-cover-override.mjs <专辑ID> --remove
+```
+
+修改后执行 `npm run build:static`，再把新生成的静态包上传到 Worker。建议使用 `1000×1000` 或更大的正方形图片。
+
 ## 数据说明
 
 - AOTY 官网没有面向公众的开放 API，并会通过 Cloudflare 验证；AOTY 部分是可核对的公开数据快照，不冒充实时同步
