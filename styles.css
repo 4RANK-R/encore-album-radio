@@ -1643,6 +1643,35 @@ main {
   line-height: 1.55;
 }
 
+.combined-sources {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.combined-sources span {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  background: rgba(17, 17, 15, 0.035);
+  color: var(--muted);
+  font-family: var(--font-cn);
+  font-size: 7.5px;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.combined-sources b {
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+}
+
 .filter-head {
   display: flex;
   align-items: flex-start;
@@ -4214,6 +4243,374 @@ main {
 
   .drawer-foot {
     padding: 13px 19px 17px;
+  }
+
+  /* Mobile readability: keep secondary information comfortably legible. */
+  .brand-copy small {
+    font-size: 8px;
+  }
+
+  .intro-copy > p {
+    font-size: 15.5px;
+  }
+
+  .intro-facts span,
+  .intro-facts b {
+    font-size: 11px;
+  }
+
+  .stage-topline {
+    font-size: 8px;
+  }
+
+  .result-kicker {
+    font-size: 10px;
+  }
+
+  .result-empty h2 {
+    font-size: 29px;
+  }
+
+  .result-empty p {
+    font-size: 13px;
+  }
+
+  .result-artist {
+    font-size: 12px;
+  }
+
+  .result-meta {
+    font-size: 11px;
+  }
+
+  .genre-tag {
+    min-height: 28px;
+    padding: 4px 10px;
+    font-size: 11px;
+  }
+
+  .btn {
+    min-height: 46px;
+    font-size: 12px;
+  }
+
+  .tool-button {
+    min-height: 39px;
+    padding: 0 13px;
+    font-size: 11.5px;
+  }
+
+  .rating-count {
+    font-size: 10px;
+  }
+
+  .mini-label {
+    font-size: 9px;
+  }
+
+  .filter-head h2 {
+    font-size: 25px;
+  }
+
+  .scope-copy strong {
+    font-size: 14px;
+  }
+
+  .scope-copy {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .scope-copy small {
+    font-size: 10px;
+  }
+
+  .scope-tab {
+    height: 38px;
+    font-size: 11px;
+  }
+
+  .scope-tab b {
+    font-size: 8.5px;
+  }
+
+  .scope-note {
+    font-size: 10px;
+  }
+
+  .combined-sources span {
+    padding: 9px 7px;
+    font-size: 10px;
+  }
+
+  .combined-sources b {
+    font-size: 16px;
+  }
+
+  .filter-label > span {
+    font-size: 10px;
+  }
+
+  .filter-label strong {
+    font-size: 14px;
+  }
+
+  .filter-label small {
+    font-size: 8.5px;
+  }
+
+  .decade-chips,
+  .genre-chips {
+    gap: 8px;
+  }
+
+  .filter-chip,
+  .genre-chip {
+    height: 41px;
+    padding: 0 14px;
+    font-size: 13px;
+  }
+
+  .decade-chip {
+    padding: 0 8px;
+  }
+
+  .genre-dot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .year-range-head {
+    font-size: 12px;
+  }
+
+  .year-range-head output {
+    font-size: 12px;
+  }
+
+  .range-scale {
+    font-size: 9px;
+  }
+
+  .genre-search-label {
+    margin-bottom: 8px;
+    font-size: 12px;
+  }
+
+  .genre-search-box input {
+    height: 50px;
+    padding: 0 43px 0 37px;
+    font-size: 14px;
+  }
+
+  .genre-search-box > svg {
+    left: 13px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .genre-search-box > button {
+    width: 30px;
+    height: 30px;
+    font-size: 15px;
+  }
+
+  .genre-search-results {
+    max-height: min(330px, 52vh);
+  }
+
+  .genre-result {
+    min-height: 52px;
+    padding: 9px 13px;
+  }
+
+  .genre-result-name {
+    font-size: 14px;
+  }
+
+  .genre-result-meta {
+    margin-top: 2px;
+    font-size: 10px;
+  }
+
+  .genre-result-count {
+    font-size: 11px;
+  }
+
+  .genre-result-empty {
+    font-size: 12px;
+  }
+
+  .genre-selected {
+    padding: 8px 8px 8px 12px;
+    font-size: 11.5px;
+  }
+
+  .genre-search-hint {
+    margin-top: 9px;
+    font-size: 10px;
+  }
+
+  .score-filter label {
+    font-size: 13.5px;
+  }
+
+  .score-filter select {
+    min-width: 112px;
+    height: 43px;
+    padding: 0 29px 0 12px;
+    font-size: 13px;
+  }
+
+  .toggle-row {
+    min-height: 65px;
+    padding: 10px 0;
+  }
+
+  .toggle-row strong {
+    font-size: 13.5px;
+  }
+
+  .toggle-row small {
+    margin-top: 3px;
+    font-size: 10.5px;
+  }
+
+  .toggle-row > i {
+    width: 46px;
+    height: 27px;
+  }
+
+  .toggle-row > i::after {
+    top: 4px;
+    left: 4px;
+    width: 17px;
+    height: 17px;
+  }
+
+  .toggle-row input:checked + i::after {
+    transform: translateX(19px);
+  }
+
+  .pool-number strong {
+    font-size: 27px;
+  }
+
+  .pool-number span,
+  .pool-number small {
+    font-size: 10px;
+  }
+
+  .pool-copy p {
+    font-size: 9.5px;
+  }
+
+  .pool-reset {
+    font-size: 10px;
+  }
+
+  .stat-card > span,
+  .stat-card small {
+    font-size: 10px;
+  }
+
+  .card-note {
+    font-size: 10px;
+  }
+
+  .decade-column strong,
+  .decade-column span {
+    font-size: 9px;
+  }
+
+  .genre-map-item span {
+    font-size: 12px;
+  }
+
+  .site-footer .footer-brand p,
+  .site-footer .footer-meta {
+    font-size: 11px;
+  }
+
+  .drawer-tab {
+    height: 50px;
+    font-size: 12px;
+  }
+
+  .drawer-info strong {
+    font-size: 15px;
+  }
+
+  .drawer-info span {
+    font-size: 11px;
+  }
+
+  .drawer-note-preview {
+    font-size: 10.5px !important;
+  }
+
+  .drawer-foot p {
+    font-size: 9px;
+  }
+
+  .backup-button {
+    height: 36px;
+    padding: 0 12px;
+    font-size: 11px;
+  }
+
+  .drawer-foot .text-button {
+    font-size: 11px;
+  }
+
+  .share-caption {
+    font-size: 12px;
+  }
+
+  .share-actions button {
+    min-height: 45px;
+    font-size: 12px;
+  }
+
+  .note-album-copy strong {
+    font-size: 16px;
+  }
+
+  .note-album-copy span {
+    font-size: 11px;
+  }
+
+  .note-rating-row > span {
+    font-size: 12px;
+  }
+
+  .rating-stars button {
+    width: 30px;
+    height: 34px;
+    font-size: 25px;
+  }
+
+  .note-rating-row output {
+    font-size: 10px;
+  }
+
+  .note-text-label {
+    font-size: 13px;
+  }
+
+  .note-modal textarea {
+    min-height: 138px;
+    font-size: 15px;
+  }
+
+  .note-meta-row {
+    font-size: 9px;
+  }
+
+  .note-save,
+  .note-delete {
+    min-height: 45px;
+    font-size: 12px;
   }
 }
 
