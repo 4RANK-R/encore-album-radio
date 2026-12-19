@@ -201,6 +201,18 @@
                       </svg>
                       <span>标记已听</span>
                     </button>
+                    <button class="tool-button" id="noteBtn" type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M5 19.5 6.1 15l9.8-9.8 3 3L9 18l-4 1.5ZM14.5 6.5l3 3" />
+                      </svg>
+                      <span>补听笔记</span>
+                    </button>
+                    <button class="tool-button" id="shareResultBtn" type="button">
+                      <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M12 15V4m0 0L8 8m4-4 4 4M6 13v6h12v-6" />
+                      </svg>
+                      <span>分享结果</span>
+                    </button>
                     <span class="rating-count" id="ratingCount"></span>
                   </div>
                 </div>
@@ -530,6 +542,68 @@
 
     <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
     <audio id="previewAudio" preload="none"></audio>
+
+    <div class="modal-backdrop" id="shareBackdrop" hidden></div>
+    <section class="share-modal" id="shareModal" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
+      <div class="modal-head">
+        <div>
+          <span class="mini-label">SHARE THE RECEPTION</span>
+          <h2 id="shareTitle">分享抽中结果</h2>
+        </div>
+        <button class="icon-button" id="closeShareBtn" type="button" aria-label="关闭分享">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="share-preview">
+        <img id="sharePreviewImage" alt="抽中专辑的分享卡片预览" />
+      </div>
+      <p class="share-caption" id="shareCaption"></p>
+      <div class="share-actions">
+        <button class="share-primary" id="downloadShareBtn" type="button">下载 PNG</button>
+        <button class="share-secondary" id="nativeShareBtn" type="button" hidden>系统分享</button>
+        <button class="share-secondary" id="copyShareBtn" type="button">复制文案</button>
+      </div>
+    </section>
+
+    <div class="modal-backdrop" id="noteBackdrop" hidden></div>
+    <section class="note-modal" id="noteModal" role="dialog" aria-modal="true" aria-labelledby="noteTitle" hidden>
+      <div class="modal-head">
+        <div>
+          <span class="mini-label">LISTENING LOG</span>
+          <h2 id="noteTitle">补听笔记</h2>
+        </div>
+        <button class="icon-button" id="closeNoteBtn" type="button" aria-label="关闭补听笔记">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+        </button>
+      </div>
+      <div class="note-album" id="noteAlbumSummary"></div>
+      <div class="note-rating-row">
+        <span>这张怎么样？</span>
+        <div class="rating-stars" id="noteRatingStars" role="group" aria-label="补听评分">
+          <button type="button" data-rating="1" aria-label="1 星">★</button>
+          <button type="button" data-rating="2" aria-label="2 星">★</button>
+          <button type="button" data-rating="3" aria-label="3 星">★</button>
+          <button type="button" data-rating="4" aria-label="4 星">★</button>
+          <button type="button" data-rating="5" aria-label="5 星">★</button>
+        </div>
+        <output id="noteRatingLabel">未评分</output>
+      </div>
+      <label class="note-text-label" for="noteTextInput">记一句</label>
+      <textarea
+        id="noteTextInput"
+        maxlength="600"
+        rows="6"
+        placeholder="哪首最抓你？听的时候在做什么？下次想从哪首重听？"
+      ></textarea>
+      <div class="note-meta-row">
+        <span id="noteCounter">0 / 600</span>
+        <span id="noteUpdatedAt"></span>
+      </div>
+      <div class="note-actions">
+        <button class="note-save" id="saveNoteBtn" type="button">保存笔记并标为已听</button>
+        <button class="note-delete" id="deleteNoteBtn" type="button" hidden>删除笔记</button>
+      </div>
+    </section>
 
     <template id="decadeChipTemplate">
       <button class="filter-chip decade-chip" type="button"></button>
